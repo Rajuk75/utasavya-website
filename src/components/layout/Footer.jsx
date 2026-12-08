@@ -2,135 +2,127 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import PillButton from '@/features/fetevora/PillButton';
+import { useRouter } from 'next/navigation';
+import { ASSETS } from '@/constants/assets';
+import { celebrationFolders, siteConfig } from '@/constants/utsavya';
 
 export default function Footer() {
-  const [email, setEmail] = useState('');
-  const [joined, setJoined] = useState(false);
+  const router = useRouter();
+  const [occasion, setOccasion] = useState(celebrationFolders[0].slug);
 
-  const handleJoin = (e) => {
+  const handlePlan = (e) => {
     e.preventDefault();
-    if (!email.trim()) return;
-    setJoined(true);
-    setEmail('');
+    router.push(`/enquire?occasion=${encodeURIComponent(occasion)}`);
   };
 
   return (
-    <footer className="bg-[#162219] text-white rounded-t-[28px] mt-10 overflow-hidden">
+    <footer className="bg-[#16271D] text-white rounded-t-[28px] mt-12 overflow-hidden">
       <div className="max-w-[1380px] mx-auto px-6 sm:px-10 pt-14 sm:pt-20 pb-8">
-        {/* 4-Column Top Row */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-white/10">
-          {/* Col 1: Brand + Social Pills */}
+          {/* Col 1: Short Company Line */}
           <div className="lg:col-span-3 space-y-4">
-            <Link
-              href="/"
-              className="font-display text-2xl font-bold tracking-tight text-white inline-flex items-baseline"
-            >
-              <span>Utsavaya</span>
-              <span className="inline-block w-1.5 h-1.5 bg-[#B8D982] ml-0.5" />
+            <Link href="/" className="inline-block">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={ASSETS.logo.white}
+                alt="Utsavya Celebrations"
+                className="h-12 sm:h-14 w-auto object-contain"
+              />
             </Link>
-            <p className="text-xs sm:text-sm text-[#B8C2B7] leading-relaxed max-w-xs">
-              Bespoke wedding planning, floral styling, and celebration management crafted with calm precision.
+            <p className="text-xs sm:text-sm text-[#B8C7BD] leading-relaxed">
+              {siteConfig.tagline}
             </p>
-            <div className="flex items-center gap-2.5 pt-2">
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full border border-white/20 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/90 hover:bg-white/10 transition-colors"
-              >
-                Instagram
-              </a>
-              <a
-                href="https://pinterest.com"
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full border border-white/20 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/90 hover:bg-white/10 transition-colors"
-              >
-                Pinterest
-              </a>
-            </div>
+            <p className="text-[11px] font-semibold uppercase tracking-widest text-[#EED185]">
+              Serving {siteConfig.city}
+            </p>
           </div>
 
-          {/* Col 2: Explore */}
+          {/* Col 2: Quick Links */}
           <div className="lg:col-span-2 space-y-3">
-            <span className="text-[11px] font-bold uppercase tracking-widest text-[#B8D982] block">
-              Explore
+            <span className="text-[11px] font-bold uppercase tracking-widest text-[#EED185] block">
+              Quick Links
             </span>
-            <ul className="space-y-2 text-sm text-[#B8C2B7]">
+            <ul className="space-y-2 text-sm text-[#B8C7BD]">
               <li><Link href="/" className="hover:text-white transition-colors">Home</Link></li>
-              <li><Link href="/about" className="hover:text-white transition-colors">About</Link></li>
-              <li><Link href="/weddings" className="hover:text-white transition-colors">Services</Link></li>
-              <li><Link href="/gallery" className="hover:text-white transition-colors">Gallery</Link></li>
+              <li><Link href="/catalogue" className="hover:text-white transition-colors">Catalogue</Link></li>
+              <li><Link href="/packages" className="hover:text-white transition-colors">Packages</Link></li>
+              <li><Link href="/about" className="hover:text-white transition-colors">About us</Link></li>
               <li><Link href="/enquire" className="hover:text-white transition-colors">Contact</Link></li>
             </ul>
           </div>
 
-          {/* Col 3: Say Hello */}
+          {/* Col 3: Lucknow Contact Block */}
           <div className="lg:col-span-3 space-y-3">
-            <span className="text-[11px] font-bold uppercase tracking-widest text-[#B8D982] block">
-              Say Hello
+            <span className="text-[11px] font-bold uppercase tracking-widest text-[#EED185] block">
+              Contact ({siteConfig.city})
             </span>
-            <ul className="space-y-2 text-sm text-[#B8C2B7]">
+            <ul className="space-y-2 text-sm text-[#B8C7BD]">
               <li>
-                <a href="mailto:hello@utsavaya.com" className="hover:text-white transition-colors">
-                  hello@utsavaya.com
+                <a href={`mailto:${siteConfig.email}`} className="hover:text-white transition-colors">
+                  {siteConfig.email}
                 </a>
               </li>
-              <li>+91 98100 00000</li>
-              <li>New Delhi · Udaipur · Goa</li>
+              {siteConfig.phones.map((p) => (
+                <li key={p.raw}>
+                  <a
+                    href={`https://wa.me/${p.raw}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:text-white transition-colors"
+                  >
+                    {p.display} (WhatsApp)
+                  </a>
+                </li>
+              ))}
+              <li>Service Area: Lucknow, Uttar Pradesh</li>
             </ul>
           </div>
 
-          {/* Col 4: Newsletter */}
+          {/* Col 4: Choose your occasion + Plan Selector */}
           <div className="lg:col-span-4 space-y-3">
-            <h3 className="text-lg sm:text-xl font-bold text-white leading-snug">
-              A little inspiration,{' '}
-              <span className="font-serif italic font-normal text-[#B8D982]">
-                occasionally
-              </span>
+            <span className="text-[11px] font-bold uppercase tracking-widest text-[#EED185] block">
+              Quick Enquiry
+            </span>
+            <h3 className="font-display text-xl sm:text-2xl font-bold text-white leading-snug">
+              Choose your occasion{' '}
+              <span className="text-[#B8D982]">&amp; plan</span>
             </h3>
-            <p className="text-xs text-[#B8C2B7] leading-relaxed">
-              Seasonal decor notes, venue guides, and real wedding stories delivered gently.
-            </p>
-
-            {joined ? (
-              <p className="text-xs font-semibold text-[#B8D982] pt-2">
-                Thank you for joining Utsavaya notes.
-              </p>
-            ) : (
-              <form
-                onSubmit={handleJoin}
-                className="flex items-center gap-2 rounded-full bg-white/5 border border-white/15 pl-4 pr-1.5 py-1.5 mt-2"
+            <form
+              onSubmit={handlePlan}
+              className="flex items-center gap-2 rounded-full bg-white/10 border border-white/15 pl-4 pr-1.5 py-1.5 mt-2"
+            >
+              <select
+                aria-label="Choose your occasion"
+                value={occasion}
+                onChange={(e) => setOccasion(e.target.value)}
+                className="bg-transparent text-xs sm:text-sm text-white focus:outline-none flex-1 min-w-0 cursor-pointer [&>option]:text-[#16271D]"
               >
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Your email address"
-                  className="bg-transparent text-xs sm:text-sm text-white placeholder:text-[#B8C2B7]/60 focus:outline-none flex-1 min-w-0"
-                />
-                <PillButton type="submit" variant="lime">
-                  Join
-                </PillButton>
-              </form>
-            )}
+                {celebrationFolders.map((f) => (
+                  <option key={f.id} value={f.slug}>
+                    {f.title}
+                  </option>
+                ))}
+              </select>
+              <button
+                type="submit"
+                className="rounded-full bg-[#541A55] hover:bg-[#6a226b] text-white px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-colors shrink-0"
+              >
+                Plan
+              </button>
+            </form>
           </div>
         </div>
 
         {/* Bottom Copyright Bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-6 text-xs text-[#B8C2B7]/80">
-          <p>© 2026 Utsavaya Events. All rights reserved.</p>
-          <p>Wedding planning &amp; event design · India</p>
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-6 text-xs text-[#B8C7BD]/80">
+          <p>© {new Date().getFullYear()} Utsavya Celebrations. All rights reserved.</p>
+          <p>Event Management · Lucknow</p>
         </div>
 
-        {/* Giant Gradient Footer Wordmark */}
-        <div className="pt-8 sm:pt-12 select-none pointer-events-none overflow-hidden text-center">
-          <div
-            className="font-display font-black tracking-tighter leading-[0.82] text-[20vw] sm:text-[15.5vw] bg-gradient-to-b from-[#B8D982] via-[#B8D982]/45 to-[#162219] bg-clip-text text-transparent"
-          >
-            Utsavaya
+        {/* Giant Soft Lime-Green Gradient Wordmark */}
+        <div className="pt-4 sm:pt-6 pb-4 sm:pb-8 select-none pointer-events-none overflow-hidden text-center">
+          <div className="font-display font-black tracking-tighter leading-[1.05] text-[20vw] sm:text-[15.5vw] bg-gradient-to-b from-[#B8D982] via-[#B8D982]/55 to-[#16271D] bg-clip-text text-transparent">
+            Utsavya
           </div>
         </div>
       </div>

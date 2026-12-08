@@ -6,9 +6,9 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        display: ['var(--font-body)', 'sans-serif'],
-        body: ['var(--font-body)', 'sans-serif'],
+        display: ['var(--font-serif)', 'serif'],
         serif: ['var(--font-serif)', 'serif'],
+        body: ['var(--font-body)', 'sans-serif'],
       },
     },
   },

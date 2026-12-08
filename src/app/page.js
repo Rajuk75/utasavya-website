@@ -1,31 +1,21 @@
-import HeroSection from '@/features/fetevora/HeroSection';
-import PhilosophySection from '@/features/fetevora/PhilosophySection';
-import ServicesSection from '@/features/fetevora/ServicesSection';
-import PromiseBanner from '@/features/fetevora/PromiseBanner';
-import WhyUtsavayaSection from '@/features/fetevora/WhyUtsavayaSection';
-import PortfolioSection from '@/features/fetevora/PortfolioSection';
-import MarqueeTicker from '@/features/fetevora/MarqueeTicker';
-import TestimonialsSection from '@/features/fetevora/TestimonialsSection';
-import HowItWorksSection from '@/features/fetevora/HowItWorksSection';
-import PackagesSection from '@/features/fetevora/PackagesSection';
-import JournalSection from '@/features/fetevora/JournalSection';
-import LetsBeginSection from '@/features/fetevora/LetsBeginSection';
+import HeroSlideshow from '@/features/home/HeroSlideshow';
+import CountdownSection from '@/features/home/CountdownSection';
+import CelebrationsSection from '@/features/home/CelebrationsSection';
+import PlayreelSection from '@/features/home/PlayreelSection';
+import PackagesPreview from '@/features/home/PackagesPreview';
+import RealMomentsSection from '@/features/home/RealMomentsSection';
+import ClosingCtaBand from '@/features/home/ClosingCtaBand';
 
 export default function Home() {
   return (
     <>
-      <HeroSection />
-      <PhilosophySection />
-      <ServicesSection />
-      <PromiseBanner />
-      <WhyUtsavayaSection />
-      <PortfolioSection />
-      <MarqueeTicker />
-      <TestimonialsSection />
-      <HowItWorksSection />
-      <PackagesSection />
-      <JournalSection />
-      <LetsBeginSection />
+      <HeroSlideshow />
+      <CountdownSection />
+      <CelebrationsSection />
+      <PlayreelSection />
+      <PackagesPreview />
+      <RealMomentsSection />
+      <ClosingCtaBand />
     </>
   );
 }

@@ -1,94 +1,363 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { cities, todayInIndia } from '@/lib/inquiries';
-import { Arrow, Flower } from '@/components/layout/Brand';
-import { addOns, occasions, packages, formatPrice } from '@/content/catalogue';
-import { TextReveal } from '@/components/motion/Reveals';
+import { useState } from 'react';
+import { siteConfig } from '@/constants/utsavya';
 
-function Choice({ label, name, options, value = '', prompt = 'Please select', required = false }) {
-  return (
-    <div><label htmlFor={'inquiry-' + name}>{label}</label>
-      <select id={'inquiry-' + name} name={name} defaultValue={value} required={required}>
-        <option value="" disabled={required}>{prompt}</option>
-        {options.map(option => <option key={option.id} value={option.id}>{option.name}</option>)}
-      </select>
-    </div>
+const eventTypes = [
+  'Pre-wedding',
+  'Post-wedding',
+  'Private celebrations',
+  'Charity events',
+];
+
+const packageOptions = [
+  { value: 'classic', label: 'Classic (₹18,500)' },
+  { value: 'gold', label: 'Gold (₹24,000)' },
+  { value: 'diamond', label: 'Diamond (₹42,000)' },
+  { value: 'not-sure', label: 'Not sure yet' },
+];
+
+export default function Reserve({ initialPackage = '', initialOccasion = '' }) {
+  const [requestId] = useState(() =>
+    typeof crypto !== 'undefined' && crypto.randomUUID
+      ? crypto.randomUUID()
+      : '00000000-0000-4000-8000-000000000000'
   );
-}
 
-export default function Reserve({ initialPackage, initialOccasion, initialExtras }) {
-  const [status, setStatus] = useState('idle');
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
+  const [occasion, setOccasion] = useState(
+    eventTypes.includes(initialOccasion) ? initialOccasion : 'Pre-wedding'
+  );
+  const [date, setDate] = useState('');
+  const [venue, setVenue] = useState('');
+  const [guests, setGuests] = useState('');
+  const [packageId, setPackageId] = useState(initialPackage || 'not-sure');
+  const [budget, setBudget] = useState('');
+  const [message, setMessage] = useState('');
+  const [honeypot, setHoneypot] = useState('');
+
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const [today, setToday] = useState('');
-  const requestId = useRef(null);
-  const receipt = useRef(null);
-  const submitting = useRef(false);
-  useEffect(() => { setToday(todayInIndia()); }, []);
-  useEffect(() => { if (status === 'saved') receipt.current?.focus(); }, [status]);
+  const [submitted, setSubmitted] = useState(false);
 
-  async function submit(event) {
-    event.preventDefault();
-    if (submitting.current) return;
-    submitting.current = true;
-    const data = new FormData(event.currentTarget);
-    const values = { ...Object.fromEntries(data), addOns: data.getAll('addOns') };
-    setStatus('sending');
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
     setError('');
+
     try {
-      requestId.current ??= crypto.randomUUID();
-      const response = await fetch('/api/inquiries', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...values, requestId: requestId.current }),
+      const res = await fetch('/api/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          requestId,
+          name,
+          phone,
+          email,
+          occasion,
+          date,
+          venue,
+          guests: guests ? Number(guests) : '',
+          packageId,
+          budget,
+          message,
+          companyWebsite: honeypot,
+        }),
       });
-      if (!response.ok) {
-        const result = await response.json();
-        throw new Error(result.error || 'Your inquiry could not be saved. Please try again.');
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || 'Could not submit inquiry.');
       }
-      setStatus('saved');
-      requestId.current = null;
+      setSubmitted(true);
     } catch (err) {
-      setError(err instanceof TypeError ? 'Please check your connection and try again.' : err.message);
-      setStatus('idle');
-    } finally { submitting.current = false; }
-  }
+      setError(err.message || 'Something went wrong.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const whatsappHref = `https://wa.me/${siteConfig.phones[0].raw}?text=${encodeURIComponent(
+    `Hello Utsavya Celebrations!\nName: ${name || '-'}\nPhone: ${phone || '-'}\nEvent: ${occasion}\nDate: ${date || '-'}\nLucknow Venue/Area: ${venue || '-'}\nGuests: ${guests || '-'}\nPackage: ${packageId}\nBudget: ${budget || '-'}\nMessage: ${message || '-'}`
+  )}`;
+
   return (
-    <section id="reserve" className="reserve" aria-label="Book a consultation">
-      <div className="section-wrap reserve-layout">
-        <div className="reserve-intro">
-          <Flower className="reserve-flower" />
-          <p className="section-label">Book a consultation</p>
-          <TextReveal as="h1" immediate className="section-title" lines={['Tell us about', <em key="event">your celebration.</em>]} />
-          <p>Tell us about your rasam, reception or birthday. Choose a package if you have one in mind, and share the details that matter to your family.</p>
-        </div>
-        {status === 'saved' ? (
-          <div className="receipt" ref={receipt} tabIndex="-1">
-            <h3>Thank you for your inquiry.</h3>
-            <p>Your celebration details have been received.</p>
-            <button type="button" className="text-link" onClick={() => setStatus('idle')}>Start another inquiry <Arrow /></button>
+    <section className="py-14 sm:py-20 px-5 sm:px-8 max-w-[1380px] mx-auto">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        {/* Left Column: Reassurance & Direct Lucknow Contact */}
+        <div className="lg:col-span-5 space-y-6">
+          <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#541A55] block">
+            Plan Your Event
+          </span>
+          <h1 className="font-display text-4xl sm:text-5xl font-bold text-[#541A55] leading-[1.08]">
+            Tell us about <span>your celebration.</span>
+          </h1>
+          <p className="text-sm sm:text-base text-[#665B63] leading-relaxed">
+            Share your dates, preferred area in Lucknow, and vision. Our team replies personally within 24–48 hours with calm next steps.
+          </p>
+
+          <div className="rounded-3xl bg-[#F4EBDA] border border-[#E4D9C5] p-6 space-y-4">
+            <div>
+              <div className="text-[11px] font-bold uppercase tracking-widest text-[#541A55]">
+                Direct WhatsApp &amp; Phone
+              </div>
+              <div className="mt-1.5 space-y-1 text-sm font-medium text-[#241A24]">
+                {siteConfig.phones.map((p) => (
+                  <a
+                    key={p.raw}
+                    href={`https://wa.me/${p.raw}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block hover:text-[#541A55] underline underline-offset-4"
+                  >
+                    {p.display}
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <div className="text-[11px] font-bold uppercase tracking-widest text-[#541A55]">
+                Email
+              </div>
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className="text-sm font-medium text-[#241A24] hover:text-[#541A55] underline underline-offset-4"
+              >
+                {siteConfig.email}
+              </a>
+            </div>
+
+            <div>
+              <div className="text-[11px] font-bold uppercase tracking-widest text-[#541A55]">
+                Service Area
+              </div>
+              <p className="text-sm text-[#665B63] mt-0.5">
+                Lucknow, Uttar Pradesh (Gomti Nagar, Hazratganj, Shaheed Path &amp; heritage lawns)
+              </p>
+            </div>
           </div>
-        ) : (
-          <form onSubmit={submit} className="inquiry-form">
-            <fieldset disabled={status === 'sending'}>
-              <label>Your name<input name="name" autoComplete="name" required maxLength="120" placeholder="Full name" /></label>
-              <label>Email address<input name="email" type="email" autoComplete="email" required maxLength="254" placeholder="you@example.com" /></label>
-              <Choice name="occasion" label="Occasion" required value={initialOccasion} options={occasions.map(name => ({ id: name, name }))} />
-              <Choice name="packageId" label="Decor package" value={initialPackage} prompt="Help me choose"
-                options={packages.map(item => ({ id: item.id, name: item.name + ' · ' + formatPrice(item.price) }))} />
-              <label>Event date<input name="date" type="date" min={today} required /></label>
-              <div><label htmlFor="inquiry-city">City</label><select id="inquiry-city" name="city" defaultValue="" required><option value="" disabled>Select a city</option>{cities.map(city => <option key={city}>{city}</option>)}</select></div>
-              <label className="form-wide">Guest count<input name="guests" type="number" inputMode="numeric" min="1" max="100000" step="1" placeholder="Estimated number of guests" required /></label>
-              <fieldset className="addon-options form-wide"><legend>Optional add-ons</legend>
-                {addOns.map(item => <label key={item.id}><input type="checkbox" name="addOns" value={item.id} defaultChecked={initialExtras.includes(item.id)} />{item.name}</label>)}
-              </fieldset>
-              <label className="form-wide">Your vision<textarea name="vision" rows="3" maxLength="3000" required placeholder="Tell us what you’re imagining…" /></label>
-            </fieldset>
-            {error && <p role="alert" className="form-error">{error}</p>}
-            <button className="button button-wine" type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Sending inquiry…' : 'Send inquiry'} <Arrow /></button>
-          </form>
-        )}
+        </div>
+
+        {/* Right Column: Lead Enquiry Form */}
+        <div className="lg:col-span-7 rounded-3xl bg-[#F4EBDA]/60 border border-[#E4D9C5] p-6 sm:p-10">
+          {submitted ? (
+            <div className="rounded-2xl bg-[#FDF8EC] border border-[#EED185] p-8 text-center space-y-3">
+              <h2 className="font-display text-3xl font-bold text-[#541A55]">
+                Thank you, {name}!
+              </h2>
+              <p className="text-sm text-[#665B63] max-w-md mx-auto leading-relaxed">
+                Your enquiry for <strong className="text-[#241A24]">{occasion}</strong> has been received by Utsavya Celebrations. We will reach out shortly on WhatsApp and email.
+              </p>
+              <div className="pt-3 flex flex-wrap justify-center gap-3">
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-full bg-[#16271D] hover:bg-[#541A55] text-white px-5 py-2.5 text-xs font-semibold transition-colors"
+                >
+                  WhatsApp
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setSubmitted(false)}
+                  className="rounded-full border border-[#541A55] text-[#541A55] hover:bg-[#541A55] hover:text-white px-5 py-2.5 text-xs font-semibold transition-colors"
+                >
+                  New Enquiry
+                </button>
+              </div>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-4">
+              {/* Honeypot field for spam protection */}
+              <input
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+                className="hidden"
+                aria-hidden="true"
+              />
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold text-[#241A24] mb-1.5">
+                    Your Name <span className="text-[#541A55]">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Full name"
+                    className="w-full rounded-xl bg-[#FDF8EC] border border-[#E4D9C5] px-3.5 py-2.5 text-sm text-[#241A24] focus:outline-none focus:border-[#541A55]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-[#241A24] mb-1.5">
+                    Phone (WhatsApp number) <span className="text-[#541A55]">*</span>
+                  </label>
+                  <input
+                    type="tel"
+                    required
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="+91 98765 43210"
+                    className="w-full rounded-xl bg-[#FDF8EC] border border-[#E4D9C5] px-3.5 py-2.5 text-sm text-[#241A24] focus:outline-none focus:border-[#541A55]"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold text-[#241A24] mb-1.5">
+                    Email <span className="text-[#541A55]">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@example.com"
+                    className="w-full rounded-xl bg-[#FDF8EC] border border-[#E4D9C5] px-3.5 py-2.5 text-sm text-[#241A24] focus:outline-none focus:border-[#541A55]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-[#241A24] mb-1.5">
+                    Type of event
+                  </label>
+                  <select
+                    value={occasion}
+                    onChange={(e) => setOccasion(e.target.value)}
+                    className="w-full rounded-xl bg-[#FDF8EC] border border-[#E4D9C5] px-3.5 py-2.5 text-sm text-[#241A24] focus:outline-none focus:border-[#541A55]"
+                  >
+                    {eventTypes.map((type) => (
+                      <option key={type} value={type}>
+                        {type}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold text-[#241A24] mb-1.5">
+                    Event date
+                  </label>
+                  <input
+                    type="date"
+                    value={date}
+                    onChange={(e) => setDate(e.target.value)}
+                    className="w-full rounded-xl bg-[#FDF8EC] border border-[#E4D9C5] px-3.5 py-2.5 text-sm text-[#241A24] focus:outline-none focus:border-[#541A55]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-[#241A24] mb-1.5">
+                    Venue / area in Lucknow
+                  </label>
+                  <input
+                    type="text"
+                    value={venue}
+                    onChange={(e) => setVenue(e.target.value)}
+                    placeholder="e.g. Gomti Nagar, Hazratganj"
+                    className="w-full rounded-xl bg-[#FDF8EC] border border-[#E4D9C5] px-3.5 py-2.5 text-sm text-[#241A24] focus:outline-none focus:border-[#541A55]"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold text-[#241A24] mb-1.5">
+                    Approx. guests
+                  </label>
+                  <input
+                    type="number"
+                    min="1"
+                    value={guests}
+                    onChange={(e) => setGuests(e.target.value)}
+                    placeholder="e.g. 200"
+                    className="w-full rounded-xl bg-[#FDF8EC] border border-[#E4D9C5] px-3.5 py-2.5 text-sm text-[#241A24] focus:outline-none focus:border-[#541A55]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-[#241A24] mb-1.5">
+                    Preferred package
+                  </label>
+                  <select
+                    value={packageId}
+                    onChange={(e) => setPackageId(e.target.value)}
+                    className="w-full rounded-xl bg-[#FDF8EC] border border-[#E4D9C5] px-3.5 py-2.5 text-sm text-[#241A24] focus:outline-none focus:border-[#541A55]"
+                  >
+                    {packageOptions.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-[#241A24] mb-1.5">
+                    Budget range (optional)
+                  </label>
+                  <input
+                    type="text"
+                    value={budget}
+                    onChange={(e) => setBudget(e.target.value)}
+                    placeholder="e.g. ₹3L – ₹6L"
+                    className="w-full rounded-xl bg-[#FDF8EC] border border-[#E4D9C5] px-3.5 py-2.5 text-sm text-[#241A24] focus:outline-none focus:border-[#541A55]"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-[#241A24] mb-1.5">
+                  Message
+                </label>
+                <textarea
+                  rows={3}
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Share any rituals, decor ideas, or questions..."
+                  className="w-full rounded-xl bg-[#FDF8EC] border border-[#E4D9C5] px-3.5 py-2.5 text-sm text-[#241A24] focus:outline-none focus:border-[#541A55] resize-none"
+                />
+              </div>
+
+              {error && (
+                <p className="text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2">
+                  {error}
+                </p>
+              )}
+
+              <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="flex-1 rounded-full bg-[#541A55] hover:bg-[#EED185] disabled:opacity-60 text-white hover:text-[#541A55] py-3 px-6 text-xs font-semibold transition-colors"
+                >
+                  {loading ? 'Sending...' : 'Submit'}
+                </button>
+
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center justify-center rounded-full bg-[#16271D] hover:bg-[#541A55] text-white py-3 px-6 text-xs font-semibold transition-colors"
+                >
+                  WhatsApp
+                </a>
+              </div>
+            </form>
+          )}
+        </div>
       </div>
     </section>
   );
 }
-
