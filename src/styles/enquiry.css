@@ -1,0 +1,16 @@
+.reserve { background: #f8efe5; }
+.reserve-layout { grid-template-columns: 1fr 1.12fr; padding-block: clamp(66px, 7.5vw, 125px); }
+.reserve-intro { align-self: start; }
+.reserve-flower { width: 54px; height: 54px; color: var(--wine); margin-bottom: 28px; }
+.reserve-intro > p:last-child { max-width: 355px; }
+.inquiry-form > fieldset { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 23px 24px; }
+.inquiry-form label { font-size: 12px; font-weight: 650; }
+.inquiry-form input, .inquiry-form select, .inquiry-form textarea { display: block; width: 100%; min-width: 0; margin-top: 4px; padding: 10px 0 12px; border: 0; border-radius: 0; border-bottom: 1px solid #a99a92; font-size: 14px; font-weight: 400; background: transparent; color: var(--ink); }
+.inquiry-form input::placeholder, .inquiry-form textarea::placeholder { color: #6e635e; }
+.inquiry-form textarea { resize: vertical; }
+.inquiry-form select option { color: var(--ink); background: var(--paper); }
+.form-wide { grid-column: 1 / -1; }
+.inquiry-form .button { margin-top: 24px; }
+.form-error { margin-top: 14px; color: #791c31; }
+.receipt { border-top: 1px solid var(--line); padding-block: 30px; }
+.receipt h3 { font: 36px/1.2 var(--font-serif), Georgia, serif; }

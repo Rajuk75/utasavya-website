@@ -1,0 +1,132 @@
+.site-footer {
+  --footer-bg: #17271f;
+  --footer-accent: #bfdc93;
+  --footer-ink: #fcfaf3;
+  --footer-muted: #c8d0c7;
+  position: relative;
+  overflow: hidden;
+  border-radius: clamp(22px, 2vw, 38px) clamp(22px, 2vw, 38px) 0 0;
+  background: var(--footer-bg);
+  color: var(--footer-ink);
+  padding: clamp(56px, 6vw, 96px) 0 clamp(22px, 3.2vw, 56px);
+}
+.footer-shell {
+  width: min(1140px, calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
+}
+.footer-columns {
+  display: grid;
+  grid-template-columns: 1.48fr .68fr .92fr 1.52fr;
+  gap: clamp(24px, 3.5vw, 65px);
+  align-items: start;
+}
+.footer-columns > * { min-width: 0; }
+.site-footer .brand { color: var(--footer-ink); }
+.footer-about > p, .footer-contact p, .footer-planning p, .footer-links, .footer-contact > a {
+  color: var(--footer-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.footer-about > p { max-width: 30ch; margin: 19px 0; }
+.footer-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.footer-pills a, .footer-label {
+  font-size: 10px;
+  font-weight: 750;
+  line-height: 1.3;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.footer-pills a {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  padding: 6px 14px;
+  border: 1px solid #637568;
+  border-radius: 30px;
+}
+.footer-label { margin-bottom: 16px; color: var(--footer-accent); }
+.footer-links { display: grid; gap: 10px; }
+.footer-contact > a { display: inline-flex; align-items: center; gap: 4px; }
+.footer-contact .arrow { width: 15px; }
+.footer-contact p { margin-top: 10px; }
+.footer-links a:hover, .footer-contact > a:hover { color: var(--footer-accent); text-decoration: underline; text-underline-offset: 4px; }
+.footer-pills a:hover { border-color: var(--footer-accent); color: var(--footer-accent); }
+.footer-planning h2 { font-size: clamp(24px, 2.1vw, 32px); font-weight: 600; line-height: 1.16; letter-spacing: -.05em; }
+.footer-planning h2 em { display: block; font-family: var(--font-serif), Georgia, serif; font-weight: 400; color: var(--footer-accent); }
+.footer-planning p { margin: 17px 0 13px; }
+.footer-form {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px;
+  border: 1px solid #516257;
+  border-radius: 40px;
+  background: #ffffff0c;
+}
+.footer-form select {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 0 8px 10px;
+  background: transparent;
+  color: var(--footer-ink);
+  font-size: 13px;
+  cursor: pointer;
+}
+.footer-form select option { color: var(--ink); background: var(--paper); }
+.footer-form button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 30px;
+  background: var(--footer-accent);
+  color: var(--footer-bg);
+  padding: 4px 4px 4px 16px;
+  font-size: 13px;
+  font-weight: 750;
+}
+.footer-form button:hover { background: #d3edae; }
+.footer-form button span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--footer-bg); color: var(--footer-accent); }
+.footer-form :focus-visible { outline-color: var(--footer-accent); outline-offset: 2px; }
+.footer-colophon {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid #ffffff29;
+  margin-top: clamp(34px, 4vw, 65px);
+  padding-top: 22px;
+  color: var(--footer-muted);
+  font-size: 12px;
+}
+.footer-wordmark {
+  margin-top: clamp(24px, 3.1vw, 55px);
+  font-family: var(--font-body), sans-serif;
+  font-weight: 800;
+  font-size: 26vw;
+  letter-spacing: -.085em;
+  line-height: .98;
+  white-space: nowrap;
+  text-align: center;
+  padding-right: .085em;
+  color: var(--footer-accent);
+}
+@supports (background-clip: text) {
+  .footer-wordmark {
+    background: linear-gradient(to bottom, #bfdc93 30%, #a3c383 56%, #455a41 90%);
+    background-clip: text;
+    color: transparent;
+  }
+}
+@media (max-width: 960px) {
+  .footer-columns { grid-template-columns: 1fr 1fr; gap: 32px 8%; }
+}
+@media (max-width: 560px) {
+  .footer-columns { grid-template-columns: 1fr 1fr; gap: 30px 18px; }
+  .footer-about, .footer-planning { grid-column: 1 / -1; }
+  .footer-about > p { max-width: 36ch; }
+  .footer-planning { max-width: 380px; width: 100%; }
+  .footer-colophon { flex-direction: column; gap: 4px; }
+}
+@media (forced-colors: active) {
+  .footer-wordmark { color: CanvasText; }
+}

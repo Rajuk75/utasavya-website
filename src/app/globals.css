@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #FCFDFB;
+  --ink: #141E16;
+  --wine: #162219;
+  --moss: #374D32;
+  --sage: #F3F4EE;
+  --lime: #B8D982;
+  --lime-soft: #E2EEC8;
+  --muted: #6B7068;
+  --gold: #4B6B3C;
+  --line: #E6E8E2;
+  --gutter: clamp(20px, 4vw, 64px);
+  --header-h: 72px;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: var(--header-h);
+}
+
+body {
+  margin: 0;
+  background: #FCFDFB;
+  color: #141E16;
+  font-family: var(--font-body), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+::selection {
+  background: #B8D982;
+  color: #141E16;
+}
+
+:focus-visible {
+  outline: 2px solid #374D32;
+  outline-offset: 4px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  object-fit: cover;
+}
+
+.section-wrap {
+  width: min(calc(100% - var(--gutter) * 2), 1360px);
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 12px;
+  z-index: 100;
+  background: white;
+  padding: 14px;
+}
+
+.skip-link:focus {
+  top: 10px;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-fetevora-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.animate-fetevora-marquee:hover {
+  animation-play-state: paused;
+}

@@ -1,0 +1,16 @@
+.masthead { position: sticky; top: 0; z-index: 40; background: var(--paper); border-bottom: 1px solid #4e363218; }
+.masthead-inner { height: calc(var(--header-h) - 1px); max-width: 1800px; padding-inline: var(--gutter); margin: auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.brand { display: inline-flex; gap: 9px; align-items: center; justify-self: start; color: var(--wine); }
+.brand-mark { width: 39px; height: 35px; }
+.brand-type { font: 600 29px/1 var(--font-serif), Georgia, serif; letter-spacing: -.065em; }
+.main-nav a[aria-current="page"]::after { transform: scaleX(1); }
+.main-nav { display: flex; align-items: center; gap: clamp(22px, 3vw, 48px); font-size: 13px; font-weight: 550; }
+.main-nav a { position: relative; padding-block: 10px; }
+.main-nav a::after { content: ''; position: absolute; bottom: 5px; left: 0; right: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .2s; }
+.main-nav a:hover::after, .main-nav a:focus-visible::after { transform: scaleX(1); }
+.button { display: inline-flex; justify-content: center; align-items: center; gap: 17px; min-height: 45px; padding: 0 21px; font-size: 12px; font-weight: 600; line-height: 1.2; border-radius: 2px; transition: background-color .22s, color .22s; }
+.button-wine { background: var(--wine); color: #fffaf3; }
+.button-wine:hover { background: #773975; }
+.nav-consult { justify-self: end; }
+.arrow { flex: none; display: inline-block; }
+.menu-toggle { display: none; }
