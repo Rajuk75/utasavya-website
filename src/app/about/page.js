@@ -132,14 +132,33 @@ export default function AboutPage() {
                 idx === 0 ? 'bg-[#F4EBDA]' : 'bg-[#EED185]/45'
               }`}
             >
-              <div className="w-32 h-40 sm:w-40 sm:h-48 rounded-2xl overflow-hidden bg-white/70 p-1.5 shrink-0">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={person.photo}
-                  alt={person.name}
-                  loading="lazy"
-                  className="w-full h-full object-cover rounded-xl"
-                />
+              <div className="w-32 h-40 sm:w-40 sm:h-48 rounded-2xl overflow-hidden bg-white/70 p-1.5 shrink-0 flex items-center justify-center">
+                {person.photo ? (
+                  /* eslint-disable-next-line @next/next/no-img-element */
+                  <img
+                    src={person.photo}
+                    alt={person.name}
+                    loading="lazy"
+                    className="w-full h-full object-cover rounded-xl"
+                  />
+                ) : (
+                  <div className="w-full h-full rounded-xl bg-[#541A55] text-[#EED185] flex items-center justify-center">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.75"
+                      className="w-12 h-12"
+                      aria-hidden="true"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"
+                      />
+                    </svg>
+                  </div>
+                )}
               </div>
 
               <div className="space-y-2.5">

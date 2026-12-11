@@ -30,13 +30,9 @@ export const ASSETS = {
     dining: '/assets/images/dining-reception.jpg',
     birthday: '/assets/images/birthday-aangan.jpg',
     mirrorAisle: '/assets/images/hero-wedding-mirror.jpg',
-    mirrorPortrait: '/assets/images/hero-wedding-mirror-portrait.jpg',
   },
   about: {
-    heroHands: '/assets/images/about-hero-hands.jpg',
     storyArch: '/assets/images/mandap-courtyard.jpg',
-    founderDummy: '/assets/images/hero-portrait.jpg',
-    coFounderDummy: '/assets/images/work_img1.webp',
   },
   moments: [
     '/assets/gallery/moment-01.jpeg',

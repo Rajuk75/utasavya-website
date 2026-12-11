@@ -4,6 +4,9 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import WhatsAppFloat from '@/components/layout/WhatsAppFloat';
 import SmoothScroll from '@/components/motion/SmoothScroll';
+import LocalBusinessSchema from '@/components/seo/LocalBusinessSchema';
+import { ASSETS } from '@/constants/assets';
+import { siteConfig } from '@/constants/utsavya';
 import './globals.css';
 
 const display = localFont({
@@ -22,25 +25,57 @@ const body = localFont({
 });
 
 export const metadata = {
+  metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: 'Utsavya Celebrations | Event Management in Lucknow',
-    template: '%s | Utsavya Celebrations',
+    default: 'Utsavya Celebrations | Event Management in Hussainganj, Lucknow',
+    template: '%s | Utsavya Celebrations Lucknow',
   },
   description:
-    'Event management in Lucknow. Bespoke Indian weddings, haldi, mehendi, sangeet, mandap decor, and private celebrations by Utsavya Celebrations.',
+    'Open 24 hrs event planner in Hussainganj, Lucknow. Wedding, Birthday Party, Anniversary, Baby Shower, Engagement, Naming Ceremony, Mehendi, Sangeet, Cultural Events, Office Party & Showroom Inauguration.',
   keywords: [
     'event management in Lucknow',
-    'wedding planner in Lucknow',
+    'event planner in Hussainganj Lucknow',
+    'wedding planner Lucknow',
+    'birthday party organiser Lucknow',
+    'mehendi sangeet decor Lucknow',
+    'anniversary baby shower planner Lucknow',
+    'office party showroom inauguration Lucknow',
     'Utsavya Celebrations',
-    'haldi mehendi decor Lucknow',
-    'private celebrations Lucknow',
   ],
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    title: 'Utsavya Celebrations | Event Management in Hussainganj, Lucknow',
+    description:
+      '5+ years crafting weddings, birthdays, anniversaries, cultural & corporate events across Lucknow. Open 24 hours.',
+    url: siteConfig.siteUrl,
+    siteName: 'Utsavya Celebrations',
+    locale: 'en_IN',
+    type: 'website',
+    images: [
+      {
+        url: ASSETS.hero.preWedding,
+        width: 1200,
+        height: 675,
+        alt: 'Utsavya Celebrations — Event Management in Lucknow',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Utsavya Celebrations | Event Management in Lucknow',
+    description:
+      'Weddings, birthdays, mehendi, sangeet, and private celebrations in Hussainganj, Lucknow.',
+    images: [ASSETS.hero.preWedding],
+  },
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body className="bg-[#FDF8EC] text-[#241A24]">
+        <LocalBusinessSchema />
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>

@@ -92,7 +92,8 @@ export default function Footer() {
                   </a>
                 </li>
               ))}
-              <li>Service Area: Lucknow, Uttar Pradesh</li>
+              <li>Hussainganj, Lucknow, Uttar Pradesh</li>
+              <li className="text-[#B8D982] font-medium">{siteConfig.hours}</li>
             </ul>
           </div>
 
