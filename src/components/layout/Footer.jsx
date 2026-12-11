@@ -35,6 +35,24 @@ export default function Footer() {
             <p className="text-[11px] font-semibold uppercase tracking-widest text-[#EED185]">
               Serving {siteConfig.city}
             </p>
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <a
+                href={siteConfig.socials.instagram}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full border border-white/20 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/90 hover:bg-white/10 transition-colors"
+              >
+                Instagram
+              </a>
+              <a
+                href={siteConfig.socials.justdial}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full border border-white/20 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/90 hover:bg-white/10 transition-colors"
+              >
+                Justdial
+              </a>
+            </div>
           </div>
 
           {/* Col 2: Quick Links */}

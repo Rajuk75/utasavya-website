@@ -4,11 +4,14 @@ export const siteConfig = {
   name: 'Utsavya.',
   fullName: 'Utsavya Celebrations',
   city: 'Lucknow',
-  email: 'info@utsavyacelebrations.com',
+  email: 'Utsavyacelebrations@gmail.com',
   phones: [
-    { display: '+91 90264 45394', raw: '919026445394' },
     { display: '+91 63868 48796', raw: '916386848796' },
   ],
+  socials: {
+    instagram: 'https://www.instagram.com/celebration.utsavya?dmpr=cjZubmZubHdmdzJv',
+    justdial: 'https://jsdl.in/RSL-YAN1796980870',
+  },
   tagline:
     'Thoughtfully crafted weddings, pre-wedding rituals, private celebrations and community gatherings across Lucknow.',
 };
@@ -246,7 +249,7 @@ export const foundersData = [
     bio: 'Leads spatial design, floral architecture, and vendor craftsmanship across every Utsavya celebration. Known for turning open lawns and heritage courtyards in Lucknow into serene, deeply personal settings.',
     photo: ASSETS.about.founderDummy,
     socialLabel: 'Instagram',
-    socialHref: 'https://instagram.com',
+    socialHref: 'https://www.instagram.com/celebration.utsavya?dmpr=cjZubmZubHdmdzJv',
   },
   {
     role: 'Co-founder',

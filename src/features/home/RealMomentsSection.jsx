@@ -4,25 +4,33 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ASSETS } from '@/constants/assets';
-import { realMomentsStrip } from '@/constants/utsavya';
 import ReviewsWall from './ReviewsWall';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const outerPhotos = [
-  { src: realMomentsStrip[0].src, alt: realMomentsStrip[0].alt },
-  { src: realMomentsStrip[2].src, alt: realMomentsStrip[2].alt },
-  { src: realMomentsStrip[3].src, alt: realMomentsStrip[3].alt },
-  { src: realMomentsStrip[4].src, alt: realMomentsStrip[4].alt },
-  { src: realMomentsStrip[5].src, alt: realMomentsStrip[5].alt },
-  { src: realMomentsStrip[6].src, alt: realMomentsStrip[6].alt },
-  { src: ASSETS.gallery.arch, alt: 'Floral mirror arrival arch' },
-  { src: ASSETS.gallery.mandapHall, alt: 'Royal reception mandap hall' },
+  // Inner 3x3 ring (visible on mobile & desktop)
+  { src: ASSETS.moments[0], alt: 'Lucknow celebration 1', align: 'items-end justify-end', x: '-103%', y: '-103%', desktopOnly: false },
+  { src: ASSETS.moments[1], alt: 'Lucknow celebration 2', align: 'items-end justify-center', x: '0%', y: '-103%', desktopOnly: false },
+  { src: ASSETS.moments[2], alt: 'Lucknow celebration 3', align: 'items-end justify-start', x: '103%', y: '-103%', desktopOnly: false },
+  { src: ASSETS.moments[3], alt: 'Lucknow celebration 4', align: 'items-center justify-end', x: '-103%', y: '0%', desktopOnly: false },
+  { src: ASSETS.moments[5], alt: 'Lucknow celebration 6', align: 'items-center justify-start', x: '103%', y: '0%', desktopOnly: false },
+  { src: ASSETS.moments[6], alt: 'Lucknow celebration 7', align: 'items-start justify-end', x: '-103%', y: '103%', desktopOnly: false },
+  { src: ASSETS.moments[7], alt: 'Lucknow celebration 8', align: 'items-start justify-center', x: '0%', y: '103%', desktopOnly: false },
+  { src: ASSETS.moments[8], alt: 'Lucknow celebration 9', align: 'items-start justify-start', x: '103%', y: '103%', desktopOnly: false },
+
+  // Outer left & right wings (fills full 5x3 desktop screen)
+  { src: ASSETS.moments[9], alt: 'Lucknow celebration 10', align: 'items-end justify-end', x: '-206%', y: '-103%', desktopOnly: true },
+  { src: ASSETS.moments[10], alt: 'Lucknow celebration 11', align: 'items-center justify-end', x: '-206%', y: '0%', desktopOnly: true },
+  { src: ASSETS.moments[11], alt: 'Lucknow celebration 12', align: 'items-start justify-end', x: '-206%', y: '103%', desktopOnly: true },
+  { src: ASSETS.gallery.arch, alt: 'North Indian mandap entrance', align: 'items-end justify-start', x: '206%', y: '-103%', desktopOnly: true },
+  { src: ASSETS.gallery.lucknowSangeet, alt: 'Lucknow sangeet & mehendi lawn', align: 'items-center justify-start', x: '206%', y: '0%', desktopOnly: true },
+  { src: ASSETS.gallery.sangeet, alt: 'Sangeet night stage', align: 'items-start justify-start', x: '206%', y: '103%', desktopOnly: true },
 ];
 
 const centerPhoto = {
-  src: realMomentsStrip[1].src,
-  alt: realMomentsStrip[1].alt,
+  src: ASSETS.moments[4],
+  alt: 'Lucknow celebration 5',
 };
 
 export default function RealMomentsSection() {
@@ -30,17 +38,6 @@ export default function RealMomentsSection() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      const targets = [
-        { sel: '.utsav-gal-0', x: '-105%', y: '-105%' },
-        { sel: '.utsav-gal-1', x: '0%', y: '-105%' },
-        { sel: '.utsav-gal-2', x: '105%', y: '-105%' },
-        { sel: '.utsav-gal-3', x: '-105%', y: '0%' },
-        { sel: '.utsav-gal-4', x: '105%', y: '0%' },
-        { sel: '.utsav-gal-5', x: '-105%', y: '105%' },
-        { sel: '.utsav-gal-6', x: '0%', y: '105%' },
-        { sel: '.utsav-gal-7', x: '105%', y: '105%' },
-      ];
-
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: '.utsav-3x3-stage',
@@ -54,9 +51,9 @@ export default function RealMomentsSection() {
 
       tl.fromTo('.utsav-gal-center', { scale: 0.94 }, { scale: 1 }, 'spread');
 
-      targets.forEach(({ sel, x, y }) => {
+      outerPhotos.forEach(({ x, y }, idx) => {
         tl.fromTo(
-          sel,
+          `.utsav-gal-${idx}`,
           { x: '0%', y: '0%', scale: 0.85, opacity: 0.2 },
           { x, y, scale: 1, opacity: 1 },
           'spread'
@@ -82,40 +79,34 @@ export default function RealMomentsSection() {
         </h2>
       </div>
 
-      {/* Full-Screen 3x3 Scroll-Expanding Photo Gallery (Desktop + Mobile) */}
-      <div className="utsav-3x3-stage flex w-full h-[390px] sm:h-[780px] lg:h-[870px] items-center justify-center overflow-hidden px-2 sm:px-4">
-        <div className="relative w-[30vw] h-[112px] sm:h-[235px] lg:h-[265px]">
+      {/* Full-Screen 5x3 (Desktop) / 3x3 (Mobile) Scroll-Expanding Raw Gallery */}
+      <div className="utsav-3x3-stage flex w-full h-[360px] sm:h-[680px] lg:h-[760px] items-center justify-center overflow-hidden px-2">
+        <div className="relative w-[30vw] sm:w-[19vw] h-[110px] sm:h-[210px] lg:h-[240px]">
           {outerPhotos.map((photo, idx) => (
             <div
               key={photo.alt}
-              className={`utsav-gal-${idx} absolute inset-0 rounded-xl sm:rounded-2xl overflow-hidden bg-[#F4EBDA] z-10 will-change-transform group`}
+              className={`utsav-gal-${idx} absolute inset-0 z-10 will-change-transform group ${
+                photo.desktopOnly ? 'hidden sm:flex' : 'flex'
+              } ${photo.align}`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={photo.src}
                 alt={photo.alt}
                 loading="lazy"
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                className="max-w-full max-h-full w-auto h-auto object-contain transition-transform duration-500 group-hover:scale-[1.03]"
               />
-              <div className="hidden sm:flex absolute inset-0 bg-gradient-to-t from-[#16271D]/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 items-end p-3.5">
-                <span className="text-xs font-medium text-white">{photo.alt}</span>
-              </div>
             </div>
           ))}
 
           {/* Center Photo */}
-          <div className="utsav-gal-center relative z-20 h-full w-full rounded-xl sm:rounded-2xl overflow-hidden bg-[#16271D] will-change-transform group">
+          <div className="utsav-gal-center relative z-20 h-full w-full will-change-transform group flex items-center justify-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={centerPhoto.src}
               alt={centerPhoto.alt}
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              className="max-w-full max-h-full w-auto h-auto object-contain transition-transform duration-500 group-hover:scale-[1.03]"
             />
-            <div className="hidden sm:flex absolute inset-0 bg-gradient-to-t from-[#16271D]/75 via-transparent to-transparent items-end p-4">
-              <span className="text-xs font-semibold text-[#FDF8EC]">
-                {centerPhoto.alt}
-              </span>
-            </div>
           </div>
         </div>
       </div>
